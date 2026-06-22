@@ -1,0 +1,49 @@
+
+services:
+  mysqldb:
+    image: mysql:8.4
+    container_name: mysql_db
+    env_file: ./.env
+    environment:
+      - MYSQL_USER=$DB_USER
+      - MYSQL_PASSWORD=$DB_PASSWORD
+      - MYSQL_ROOT_PASSWORD=$DB_ROOT_PASSWORD
+      - MYSQL_DATABASE=$DB_DATABASE
+    ports:
+      - $DB_LOCAL_PORT:$DB_DOCKER_PORT
+    logging:
+      driver: none
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    
+  backend:
+    build:
+      context: ./apps/backend
+
+    container_name: express-api
+
+    depends_on:
+      - mysqldb
+
+    env_file: ./.env
+
+    environment:
+      DB_HOST: $DB_HOST
+      DB_PORT: $DB_DOCKER_PORT
+      DB_NAME: $DB_DATABASE
+      DB_USER: $DB_USER
+      DB_PASSWORD: $DB_PASSWORD
+
+    ports:
+      - $NODE_DOCKER_PORT:$NODE_LOCAL_PORT
+
+    volumes:
+      - ./apps/backend:/app
+      - /app/node_modules
+
+    
+
+
+volumes:
+  mysql_data:
