@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node src/app.js",
-    "dev": "nodemon --legacy-watch --polling-interval 1000 src/app.js",
+    "dev": "nodemon --legacy-watch --polling-interval 1000 src/server.js",
     "migrate": "sequelize-cli db:migrate",
     "seed": "sequelize-cli db:seed:all"
   },
