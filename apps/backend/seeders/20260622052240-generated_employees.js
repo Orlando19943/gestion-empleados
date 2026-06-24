@@ -1,5 +1,7 @@
 'use strict';
 
+const { employees } = require("../models");
+
 const generateRandomNumber = () => {
   return Math.floor(Math.random() * 5) + 1;
 }
@@ -13,12 +15,18 @@ module.exports = {
 
 
   async up (queryInterface, Sequelize) {
-    const employees = [];
+
+    const employeesCount = await employees.count();
+    
+    if (employeesCount > 0) {
+      return;
+    }
+    const employeesData = [];
 
     
 
     for (let i = 1; i <= 50; i++) {
-      employees.push({
+      employeesData.push({
         user_id: i,
         department_id: generateRandomNumber(),
         role_id: generateRandomNumber2() 
@@ -27,7 +35,7 @@ module.exports = {
 
     await queryInterface.bulkInsert(
       'employees',
-      employees,
+      employeesData,
       {
         ignoreDuplicates: true
       }

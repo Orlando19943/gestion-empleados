@@ -1,10 +1,18 @@
 'use strict';
 
+const { departments } = require("../models");
+
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
 
-    const departments = [
+    const departmentsCount = await departments.count();
+
+    if (departmentsCount > 0) {
+      return;
+    }
+
+    const departmentsTypes = [
       'Recursos Humanos',
       'Tecnología',
       'Finanzas',
@@ -12,7 +20,7 @@ module.exports = {
       'Ventas'
     ];
   
-      const departmentData = departments.map((department) => ({
+      const departmentData = departmentsTypes.map((department) => ({
         name: department,
       }));
   

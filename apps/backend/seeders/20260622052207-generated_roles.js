@@ -1,17 +1,25 @@
 'use strict';
 
+const { roles } = require("../models");
+
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
 
-    const roles = [
+    const rolesCount = await roles.count();
+    console.log('Roles count:', rolesCount);
+    if (rolesCount > 0) {
+      return;
+    }
+
+    const rolesTypes = [
       'Admin',
       'Jefe',
       'Empleado',
       'Usuario nuevo'
     ];
   
-      const roleData = roles.map((role) => ({
+      const roleData = rolesTypes.map((role) => ({
         name: role,
       }));
   

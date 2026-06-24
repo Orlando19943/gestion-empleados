@@ -2,10 +2,17 @@
 
 const bcrypt = require('bcrypt');
 const usersNames  = require('../utils/names.js');
+const { users } = require("../models");
 
 
 module.exports = {
   async up(queryInterface, Sequelize) {
+
+    const usersCount = await users.count();
+
+    if (usersCount > 0) {
+      return;
+    }
 
     const usersWithHash = await Promise.all(
       usersNames.names.map(async (name) => ({

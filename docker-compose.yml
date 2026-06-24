@@ -42,6 +42,17 @@ services:
       - ./apps/backend:/app
       - /app/node_modules
 
+  frontend:
+    build:
+      context: ./apps/frontend
+    container_name: frontend
+    ports:
+      - $REACT_DOCKER_PORT:$REACT_LOCAL_PORT
+    depends_on:
+      - backend
+    volumes:
+      - ./apps/frontend:/app
+      - /app/node_modules
     
 
 
