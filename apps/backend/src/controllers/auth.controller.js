@@ -8,7 +8,9 @@ const tokensTable = {
 
 const login = async (req, res) => {
   const { email, password } = req.body;
+  
   const users = await authService.checkPassword(email, password);
+  
   res.cookie("refreshToken", users.refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

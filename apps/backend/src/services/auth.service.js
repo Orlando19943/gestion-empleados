@@ -1,5 +1,6 @@
 const userService = require("./user.service");
 const jwt = require("jsonwebtoken");
+const bcrypt = require("bcrypt");
 const { generateAccessToken, generateRefreshToken } = require("../../utils/jwt");
 
 const tokens = {
@@ -19,7 +20,8 @@ const getAccessToken = () => {
 
 const checkPassword = async (email, password) => {
   const user = await userService.getUserByEmail(email);
-  if (!user || user.password !== password) {
+  const isPasswordValid = user ? await bcrypt.compare(password, user.password) : false;
+  if (!user || !isPasswordValid) {
     const error = new Error("User or password is incorrect");
     error.statusCode = 404;
     throw error;
@@ -57,8 +59,15 @@ const refreshAccessToken = async (refreshToken) => {
   return newAccessToken;
 };
 
+const hashPassword = async (password) => {
+  const saltRounds = 10;
+  const hashedPassword = await bcrypt.hash(password, saltRounds);
+  return hashedPassword;
+}
+
 
 module.exports = {
   checkPassword,
-  refreshAccessToken
+  refreshAccessToken,
+  hashPassword
 };

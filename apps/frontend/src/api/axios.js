@@ -1,13 +1,9 @@
 import axios from "axios";
-
-import {
-  getAccessToken,
-  refreshTokenRequest,
-} from "../services/auth.service";
-
+import { getAccessToken, setAccessToken } from "../services/auth.service";
+const apiUrl = import.meta.env.VITE_API_URL;
 
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_BASE_URL,
+  baseURL: apiUrl,
   withCredentials: true,
 });
 
@@ -24,30 +20,34 @@ api.interceptors.request.use(
 );
 
 api.interceptors.response.use(
-    (response) => {
-        response;
-},
+    (response) => {return response;},
     async (error) => {
         const originalRequest = error.config;
-
         if (
-            error.response &&
+            !originalRequest._retry &&
             error.response.status === 401 &&
-            !originalRequest._retry
+            !originalRequest.url.includes("/auth/refresh")
         ) {
             originalRequest._retry = true;
+            console.log("Token expired, refreshing token...");
 
-            try {
-                const newAccessToken = await refreshTokenRequest();
-                originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
+            const newToken = await api.post("/auth/refresh").then((response) => {
+                const newAccessToken = response.data.data.accessToken;
+                setAccessToken(newAccessToken);
+                return newAccessToken;
+            }).catch((refreshError) => {
+                console.error("Error refreshing token:", refreshError);
+                return null;
+            });
+            console.log("New token:", newToken);
+            if (!newToken) {
+                return Promise.reject(error);
+            } 
+            originalRequest.headers.Authorization =
+        `Bearer ${newToken}`;
 
-                return api(originalRequest);
-            }
-            catch (refreshError) {
-                return Promise.reject(refreshError);
-            }
+        return api(originalRequest);
         }
-
         return Promise.reject(error);
     }
 );

@@ -8,8 +8,9 @@ function generateAccessToken(user) {
     },
     process.env.ACCESS_TOKEN_SECRET,
     {
-      expiresIn:
-        process.env.ACCESS_TOKEN_EXPIRES
+      /* expiresIn:
+        process.env.ACCESS_TOKEN_EXPIRES */
+        expiresIn: "1m" // 15 minutos
     }
   );
 }

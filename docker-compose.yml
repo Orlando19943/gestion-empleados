@@ -46,6 +46,7 @@ services:
     build:
       context: ./apps/frontend
     container_name: frontend
+    env_file: ./.env
     ports:
       - $REACT_DOCKER_PORT:$REACT_LOCAL_PORT
     depends_on:
