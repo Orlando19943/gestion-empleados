@@ -1,7 +1,7 @@
 const express = require("express");
 const cookieParser = require('cookie-parser');
 require("dotenv").config();
-
+const errorHandler = require('./middlewares/error.middleware');
 
 const app = express();
 app.use(express.json());
@@ -18,4 +18,5 @@ app.use("/api/users", userRoutes);
 
 app.use("/api/auth", authRoutes);
 
+app.use(errorHandler);
 module.exports = app;

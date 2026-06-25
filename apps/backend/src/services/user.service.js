@@ -17,6 +17,7 @@ const getUserByEmail = async (email) => {
   return user;
 };
 
+
 module.exports = {
   getAllUsers,
   getUserById,

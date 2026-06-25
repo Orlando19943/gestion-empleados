@@ -1,31 +1,47 @@
 const authService = require("../services/auth.service");
+const response = require("../../utils/response");
+
+const tokensTable = {
+  accessTokens: new Set(),
+  refreshTokens: new Set(),
+};
 
 const login = async (req, res) => {
-  try {
-    const {email, password} = req.body;
-    const users = await authService.checkPassword(email, password);
-
-    res.cookie("token", users.token, {
+  const { email, password } = req.body;
+  const users = await authService.checkPassword(email, password);
+  res.cookie("refreshToken", users.refreshToken, {
       httpOnly: true,
-      //secure: process.env.NODE_ENV === "production",
-      //sameSite: "strict",
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      //maxAge: 7 * 24 * 60 * 60 * 1000, 
     });
 
-    res.status(200).json({
-      success: true,
-      data: {
-        message: "Login successful",
-        data: users,
-      },
-    });
-  } catch (error) {
-    res.status(500).json({
+  const data ={
+    id: users.user.id,
+    user: users.user.email,
+    token: users.accessToken
+  }
+
+  return response.successResponse(res, data, "Login successful", 200);
+  
+};
+
+
+const refreshToken = async (req, res) => {
+  const refreshToken = req.cookies.refreshToken;
+  if (!refreshToken) {
+    return res.status(401).json({
       success: false,
-      message: error.message,
+      message: "No refresh token provided",
     });
   }
-};
+
+  const newAccessToken = await authService.refreshAccessToken(refreshToken);
+
+  return response.successResponse(res, { accessToken: newAccessToken }, "Access token refreshed successfully", 200);
+}
 
 module.exports = {
   login,
+  refreshToken
 };
