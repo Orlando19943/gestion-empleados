@@ -28,3 +28,14 @@ export const refreshToken = async () => {
         return false;
     }
 };
+
+export const logout = async () => {
+    try {
+        await api.post("/auth/logout");
+        setAccessToken(null);
+        console.log("Sesión cerrada correctamente");
+    } catch (error) {
+        console.error("Error during logout:", error);
+        throw error;
+    }
+};

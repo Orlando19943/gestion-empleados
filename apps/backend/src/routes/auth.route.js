@@ -7,6 +7,7 @@ const errorHandler = require('../middlewares/error.middleware');
 const authContoller = require("../controllers/auth.controller");
 
 router.post("/login", asyncHandler(authContoller.login));
+router.post("/logout", asyncHandler(authContoller.logout));
 router.post("/refresh", asyncHandler(authContoller.refreshToken));
 
 //router.use(errorHandler)
