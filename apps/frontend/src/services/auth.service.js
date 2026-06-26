@@ -1,6 +1,7 @@
 import api from "../api/axios";
 
 let accessToken = null;
+let userId = null;
 
 
 export const setAccessToken = (token) => {
@@ -13,4 +14,12 @@ export const getAccessToken = () => {
 
 export const clearAccessToken = () => {
   accessToken = null;
+};
+
+export const setUserId = (id) => {
+  userId = id;
+}
+
+export const getUserId = () => {
+  return userId;
 }

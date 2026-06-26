@@ -56,7 +56,7 @@ const refreshAccessToken = async (refreshToken) => {
   const newAccessToken = generateAccessToken(user);
   setAccessToken(newAccessToken);
 
-  return newAccessToken;
+  return {newAccessToken: newAccessToken, userId: decoded.id};
 };
 
 const hashPassword = async (password) => {

@@ -1,7 +1,7 @@
 const userRepository = require("../repositories/user.repository");
 
-const getAllUsers = async () => {
-  const users = await userRepository.findAll();
+const getAllUsers = async (offset, limit) => {
+  const users = await userRepository.findAll(offset, limit);
 
   return users;
 };

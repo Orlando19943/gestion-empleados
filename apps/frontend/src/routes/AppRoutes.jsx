@@ -2,23 +2,24 @@ import { Routes, Route } from "react-router-dom";
 
 import ProtectedRoute from "./ProtectedRoute";
 
-import LandingPage from "../pages/LandingPage";
 import Home from "../pages/Home";
-import Dashboard from "../pages/Dashboard";
+import Users from "../pages/Users";
+import Settings from "../pages/Settings";
 import Login from "../pages/Login";
+import HomeLayout from "../layouts/HomeLayout";
 
 function AppRoutes() {
 
   return (
     <Routes>
-      {/* Públicas */}
-      <Route path="/" element={<Home />} />
-      <Route path="/landing" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
 
-      {/* Protegidas */}
       <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/" element={<HomeLayout />}>
+          <Route index element={<Home />} />
+          <Route path="users" element={<Users />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
       </Route>
     </Routes>
   );

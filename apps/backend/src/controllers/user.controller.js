@@ -2,7 +2,12 @@ const userService = require("../services/user.service");
 const response = require("../../utils/response");
 
 const getAllUsers = async (req, res) => {
-  const users = await userService.getAllUsers();
+  
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 10;
+  const offset = (page - 1) * limit;
+  
+  const users = await userService.getAllUsers(offset, limit);
   if (!users || users.length === 0) {
     const error = new Error("No users found");
     error.statusCode = 404;

@@ -1,7 +1,7 @@
 const { users } = require("../../models");
 
-const findAll = async () => {
-  result = await users.findAll();
+const findAll = async (offset, limit) => {
+  result = await users.findAll({ offset, limit });
   return result;
 };
 

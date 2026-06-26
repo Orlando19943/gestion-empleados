@@ -6,12 +6,10 @@ const errorHandler = require('../middlewares/error.middleware');
 
 const userController = require("../controllers/user.controller");
 
-//router.use(asyncHandler)
-
 router.get("/", userController.getAllUsers);
 
 router.get("/:email",authMiddleware ,asyncHandler(userController.getUserByEmail));
 
-//router.use(errorHandler)
+
 
 module.exports = router;

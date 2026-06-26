@@ -1,9 +1,9 @@
 const employeeRepository = require("../repositories/employee.repository");
 
 
-const getEmployees = async () => {
+const getEmployees = async (offset, limit, filter) => {
 
-  return await employeeRepository.findAllWithDetails();
+  return await employeeRepository.findAllWithDetails(offset, limit, filter);
 
 };
 

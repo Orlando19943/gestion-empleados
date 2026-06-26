@@ -1,8 +1,10 @@
 import api from "./axios";
 
-export const getUsers = async () => {
+export const getUsers = async (page = 1, limit = 10) => {
     try {
-        const response = await api.get("/users");
+        const response = await api.get("/users", {
+            params: { page, limit }
+        });
         return response.data;
     } catch (error) {
         console.error("Error fetching users:", error);

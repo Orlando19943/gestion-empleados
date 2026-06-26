@@ -1,5 +1,5 @@
 import api from "./axios";
-import { setAccessToken, getAccessToken } from "../services/auth.service";
+import { setAccessToken, getAccessToken, setUserId } from "../services/auth.service";
 
 export const login = async (email, password) => {
     try {
@@ -20,8 +20,9 @@ export const refreshToken = async () => {
             return true;
         }
         const response = await api.post("/auth/refresh");
+        console.log("Respuesta del refresh token:", response.data);
         setAccessToken(response.data.data.accessToken);
-        console.log("Token actualizado:", response.data.data);
+        setUserId(response.data.data.userId);
         return true;
     } catch (error) {
         console.error("Error during refresh token:", error);

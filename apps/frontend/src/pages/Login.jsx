@@ -9,17 +9,16 @@ function Login() {
 
     const [email, setEmail] = useState('orlando@example.com');
     const [password, setPassword] = useState('orlando123');
-    const { setUser, getAccessToken, setAccessToken  } = useAuth();
+    const { setUserId, getAccessToken, setAccessToken  } = useAuth();
 
     const handleSubmit = async (e) => {
         const result = await login(email, password);
         if (result.data && result.data.token) {
             setAccessToken(result.data.token);
-            setUser({ 
-                id: result.data.id,
-                email: result.data.user
-            });
-            navigate('/dashboard');
+            setUserId(
+                result.data.id,
+            );
+            navigate('/');
         }
     };
 

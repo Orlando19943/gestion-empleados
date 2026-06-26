@@ -20,6 +20,9 @@ app.use(cors({
 const userRoutes = require("./routes/user.routes");
 const employeeRoutes = require("./routes/employee.route");
 const authRoutes = require("./routes/auth.route");
+const departmentRoutes = require("./routes/department.route");
+
+app.use("/api/departments", departmentRoutes);
 
 app.use("/api/employees", employeeRoutes);
 

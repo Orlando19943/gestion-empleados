@@ -52,9 +52,9 @@ const refreshToken = async (req, res) => {
     });
   }
 
-  const newAccessToken = await authService.refreshAccessToken(refreshToken);
+  const respond = await authService.refreshAccessToken(refreshToken);
 
-  return response.successResponse(res, { accessToken: newAccessToken }, "Access token refreshed successfully", 200);
+  return response.successResponse(res, { accessToken: respond.newAccessToken, userId: respond.userId }, "Access token refreshed successfully", 200);
 }
 
 module.exports = {
